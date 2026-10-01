@@ -4,7 +4,8 @@
   "description": "this is Krishna's first Application  created using NodeJS.",
   "main": "index.js",
   "scripts": {
-    "start" : "node index.js"
+    "start": "node backend/index.js",
+    "dev": "nodemon backend/index.js"
   },
   "repository": {
     "type": "git",

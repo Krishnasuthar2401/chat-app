@@ -1,5 +1,6 @@
 
-const socket = io("http://localhost:8000"); //connects to server
+// const socket = io("http://localhost:5000"); //connects to server
+const socket = io();
 const form = document.getElementById('send-container');
 const messageInput = document.getElementById('msginp');
 const messageContainer = document.getElementById("chat-container");
@@ -29,16 +30,26 @@ socket.on('user-joined', name => {
     if (name) {
         append(`${name} joined the chat`, 'center');
     }
-    if (messageInput != '' || messageInput != null) {
-    socket.on('typing', data => {
+    // if (messageInput != '' || messageInput != null) {
+    if (messageInput.value !== '') {
+        socket.on('typing', data => {
+            append(`${data.name} is typing...`, 'left');
+        });
+    }
+});
+socket.on('typing', data => {
+    if (data.name) {
         append(`${data.name} is typing...`, 'left');
-    });
-}
+    }
 });
 
 socket.on('receive', data => {
     append(`<b>${data.name}:</b> ${data.message}`, 'left');
-});
+    audio.currentTime = 0;
+    audio.play().catch(error => {
+        console.log("Notification sound blocked:", error);
+    });
+}); 
 
 socket.on('left', name => {
     append(`${name} left the chat...`, 'left');
