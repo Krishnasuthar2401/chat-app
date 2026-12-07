@@ -9,7 +9,10 @@ app.use(express.static(path.join(__dirname, "../public")));
 // Correctly setup Socket.io with the exact port your frontend uses
 const io = require('socket.io')(http, {
     cors: {
-        origin: [process.env.CLIENT_URL],
+        origin: [process.env.CLIENT_URL 
+            ? process.env.CLIENT_URL
+            : "http://127.0.0.1:5500", "http://localhost:5500", "http://127.0.0.1:8000", "http://localhost:8000"
+        ],
         methods: ["GET", "POST"],
         credentials: true
     }
