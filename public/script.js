@@ -1,11 +1,11 @@
 
-// const socket = io("http://localhost:5000"); //connects to server
-const BACKEND = window.location.port === "8000"
-    ? window.location.origin          // served by Express
-    : "http://localhost:8000";        // Live Server case
+const socketUrl =
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000"
+    : window.location.origin;
 
-const socket = io("http://localhost:8000", { withCredentials: true });
-// const socket = io();
+const socket = io(socketUrl);
+
 const form = document.getElementById('send-container');
 const messageInput = document.getElementById('msginp');
 const messageContainer = document.getElementById("chat-container");
