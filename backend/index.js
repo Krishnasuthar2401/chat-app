@@ -2,21 +2,27 @@ const express = require("express");
 const path = require("path");
 const app = express();
 const http = require("http").createServer(app);
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 
 app.use(express.static(path.join(__dirname, "../public")));
 
 // Correctly setup Socket.io with the exact port your frontend uses
 const io = require('socket.io')(http, {
     cors: {
-        // Added port 5500 since Live Server runs on it
-        origin: ["http://127.0.0.1:5500", "http://localhost:5500", "http://127.0.0.1:8080", "http://localhost:8080"],
+        origin: [process.env.CLIENT_URL],
         methods: ["GET", "POST"],
         credentials: true
     }
 });
 
-const PORT = 5000;
+const parsedPort = Number(process.env.PORT);
+const PORT = Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort < 65536
+  ? parsedPort
+  : 8000;
+
 const users = {};
+
+http.listen(PORT, () => console.log(`Backend server listening on port ${PORT}`));
 
 io.on("connection", (socket) => {
     // console.log('A user connected via socket:', socket.id);
@@ -47,8 +53,3 @@ io.on("connection", (socket) => {
         socket.broadcast.emit('typing', { name: users[socket.id] });
     });
 });
-
-// Start the server on port 5000
-// http.listen(PORT, () => {
-//     console.log(`Server is running on port ${PORT}`);
-// });
